@@ -1,4 +1,4 @@
-name: Build Enten Client
+name: Build minecraft Client
 on: [push, workflow_dispatch]
 jobs:
   build:
@@ -9,9 +9,9 @@ jobs:
         with:
           distribution: temurin
           java-version: 25
-      - run: unzip -o enten-client-source.zip
-      - run: cd enten-client && chmod +x gradlew && ./gradlew build --stacktrace
+      - run: unzip -o minecraft-client-source.zip
+      - run: cd minecraft-client && chmod +x gradlew && ./gradlew build --stacktrace
       - uses: actions/upload-artifact@v4
         with:
-          name: enten-client-jar
-          path: enten-client/build/libs/*.jar
+          name: minecraft-client-jar
+          path: minecraft-client/build/libs/*.jar
